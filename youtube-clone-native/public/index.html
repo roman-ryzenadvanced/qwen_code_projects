@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone - Native</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn">☰</button>
+            <div class="logo">
+                <span class="logo-icon">▶</span>
+                <span class="logo-text">YouTube</span>
+            </div>
+        </div>
+        
+        <div class="header-center">
+            <form class="search-form" id="searchForm">
+                <input type="text" placeholder="Search" class="search-input" id="searchInput">
+                <button type="submit" class="search-btn">🔍</button>
+            </form>
+        </div>
+        
+        <div class="header-right">
+            <button class="upload-btn" onclick="showUploadModal()">📹 Upload</button>
+            <button class="user-btn">👤</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">🏠 Home</a>
+                <a href="#" class="nav-item">🔥 Trending</a>
+                <a href="#" class="nav-item">📺 Subscriptions</a>
+                <hr class="sidebar-divider">
+                <a href="#" class="nav-item">📚 Library</a>
+                <a href="#" class="nav-item">🕐 History</a>
+                <a href="#" class="nav-item">👍 Liked Videos</a>
+            </nav>
+        </aside>
+
+        <!-- Video Grid -->
+        <section class="video-section">
+            <div class="video-grid" id="videoGrid">
+                <!-- Videos will be loaded here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Upload Modal -->
+    <div class="modal" id="uploadModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="hideUploadModal()">&times;</span>
+            <h2>Upload Video</h2>
+            <form id="uploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="videoTitle">Title *</label>
+                    <input type="text" id="videoTitle" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="videoDescription">Description</label>
+                    <textarea id="videoDescription" name="description" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="videoChannel">Channel Name</label>
+                    <input type="text" id="videoChannel" name="channel">
+                </div>
+                <div class="form-group">
+                    <label for="videoFile">Video File *</label>
+                    <input type="file" id="videoFile" name="video" accept="video/*" required>
+                </div>
+                <div class="form-group">
+                    <label for="thumbnailFile">Thumbnail (optional)</label>
+                    <input type="file" id="thumbnailFile" name="thumbnail" accept="image/*">
+                </div>
+                <button type="submit" class="submit-btn">Upload Video</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Player Modal -->
+    <div class="modal" id="videoPlayerModal">
+        <div class="modal-content video-player-content">
+            <span class="close-btn" onclick="hideVideoPlayer()">&times;</span>
+            <video controls class="video-player" id="videoPlayer">
+                Your browser does not support the video tag.
+            </video>
+            <div class="video-info">
+                <h2 id="playerTitle"></h2>
+                <div class="video-stats">
+                    <span id="playerViews"></span> views • 
+                    <span id="playerDate"></span>
+                </div>
+                <div class="video-actions">
+                    <button class="action-btn" onclick="likeVideo()">👍 <span id="playerLikes">0</span></button>
+                    <button class="action-btn">👎 Dislike</button>
+                    <button class="action-btn">↗ Share</button>
+                </div>
+                <div class="channel-info">
+                    <div class="channel-avatar">👤</div>
+                    <div>
+                        <h3 id="playerChannel"></h3>
+                        <p>Subscribe</p>
+                    </div>
+                </div>
+                <p id="playerDescription"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
